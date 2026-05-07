@@ -27,10 +27,10 @@ export default function AnimalDetailPanel({ animal, onClose }) {
     : 'bg-amber-glow/15 text-amber-glow';
 
   const stats = [
-    { label: 'Distance Traveled', value: '145.2 km', icon: Navigation },
-    { label: 'Duration', value: '30 days', icon: Clock },
-    { label: 'Avg. Speed', value: `${animal.speed} km/h`, icon: Gauge },
-    { label: 'Max Herd Size', value: '23 elephants', icon: Users },
+    { label: 'Observed', value: animal.eventDate ? new Date(animal.eventDate).toLocaleDateString() : 'Unknown', icon: Clock },
+    { label: 'Source', value: animal.source || 'Unknown', icon: Navigation },
+    { label: 'Accuracy', value: animal.accuracy ? `${animal.accuracy}m` : 'N/A', icon: Gauge },
+    { label: 'Dataset', value: animal.datasetName || 'Citizen Science', icon: Users },
   ];
 
   return (
@@ -48,8 +48,8 @@ export default function AnimalDetailPanel({ animal, onClose }) {
             <div className="flex items-center gap-3">
               <span className="text-2xl">{animal.icon}</span>
               <div>
-                <h3 className="text-base font-bold text-white">{animal.name}</h3>
-                <p className="text-[11px] text-forest-600 italic">{animal.scientific}</p>
+                <h3 className="text-base font-bold text-white">{animal.name || animal.species || 'Unknown Species'}</h3>
+                <p className="text-[11px] text-forest-600 italic">{animal.scientific || animal.scientificName || 'Unknown'}</p>
               </div>
             </div>
             <button
@@ -60,7 +60,7 @@ export default function AnimalDetailPanel({ animal, onClose }) {
             </button>
           </div>
           <span className={`inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full mt-1 ${statusStyle}`}>
-            {animal.status}
+            {animal.status || 'Unknown'}
           </span>
         </div>
 
@@ -70,7 +70,9 @@ export default function AnimalDetailPanel({ animal, onClose }) {
             <Users className="w-3 h-3" /> Count: <span className="text-forest-200 font-medium">18</span>
           </div>
           <div className="flex items-center gap-1.5 text-forest-500">
-            <MapPin className="w-3 h-3" /> {animal.lat.toFixed(3)}°S, {animal.lng.toFixed(3)}°E
+            <MapPin className="w-3 h-3" /> 
+            {animal.decimalLatitude ? animal.decimalLatitude.toFixed(3) : animal.coordinates?.[0]?.toFixed(3) || 'N/A'}°S, 
+            {animal.decimalLongitude ? animal.decimalLongitude.toFixed(3) : animal.coordinates?.[1]?.toFixed(3) || 'N/A'}°E
           </div>
           <div className="flex items-center gap-1.5 text-forest-500">
             <Clock className="w-3 h-3" /> Today, 10:34 AM

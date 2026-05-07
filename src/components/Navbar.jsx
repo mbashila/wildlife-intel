@@ -17,6 +17,7 @@ import {
   FileText,
   Command,
 } from 'lucide-react';
+import SearchBar from './SearchBar';
 
 const pageTitles = {
   '/': 'Dashboard',
@@ -88,22 +89,14 @@ export default function Navbar() {
         <div className="flex-1" />
 
         {/* Center: Search */}
-        <div className={`hidden md:flex items-center gap-2.5 rounded-xl px-4 py-2.5 transition-all duration-200 max-w-md w-full mx-6 ${
-          searchFocused
-            ? 'bg-white/[0.08] border border-green-500/30 shadow-lg shadow-green-500/5'
-            : 'bg-white/[0.04] border border-white/[0.06]'
-        }`}>
-          <Search className={`w-4 h-4 shrink-0 transition-colors ${searchFocused ? 'text-green-400' : 'text-white/20'}`} />
-          <input
-            type="text"
-            placeholder="Search species, locations, alerts..."
-            onFocus={() => setSearchFocused(true)}
-            onBlur={() => setSearchFocused(false)}
-            className="bg-transparent text-[13px] text-white/80 placeholder-white/20 outline-none w-full font-light"
+        <div className="hidden md:block">
+          <SearchBar 
+            placeholder="Search animals (e.g., elephant, lion, puku)..."
+            onSearch={(searchTerm) => {
+              console.log('Searching for:', searchTerm);
+              // TODO: Implement search functionality
+            }}
           />
-          <kbd className="hidden lg:flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.06] text-[9px] text-white/20 font-medium shrink-0">
-            <Command className="w-2.5 h-2.5" />K
-          </kbd>
         </div>
 
         <div className="flex-1" />
